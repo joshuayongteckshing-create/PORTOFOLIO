@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Perkuliahan &amp; Asesmen UAS | Joshua Yong Teck Shing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl { box-shadow: none !important; }
+      .border { border-color: #cbd5e1 !important; }
+      section { break-inside: avoid; }
+    }
+    .editable-highlight {
+      outline: 2px dashed #3b82f6;
+      outline-offset: 4px;
+      background-color: rgba(59, 130, 246, 0.05);
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- TOP NAVIGATION & CONTROL BAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm">
+          JY
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 tracking-tight block leading-none">Portofolio Kuliah</span>
+          <span class="text-[11px] text-slate-500 font-medium">Asesmen UAS &amp; Wawancara Lisan</span>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#profil" class="hover:text-indigo-600 transition">Profil &amp; RPS</a>
+        <a href="#capaian" class="hover:text-indigo-600 transition">Bisa Apa &amp; Buktinya</a>
+        <a href="#karya" class="hover:text-indigo-600 transition">Galeri Karya</a>
+        <a href="#prediksi" class="hover:text-indigo-600 transition">Prediksi Nilai</a>
+        <a href="#wawancara" class="hover:text-indigo-600 transition">Siap Wawancara</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btnToggleEdit" onclick="toggleEditMode()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer">
+          <svg id="iconEdit" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+          <span id="textEditBtn">Mode Edit</span>
+        </button>
+
+        <button onclick="exportDataJSON()" title="Simpan Backup JSON" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-300 transition cursor-pointer">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          Backup
+        </button>
+
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          <span class="hidden sm:inline">Cetak / PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Edit Mode Banner -->
+    <div id="editBanner" class="hidden bg-indigo-600 text-white text-xs py-2 px-4 text-center font-medium">
+      Mode Edit Aktif — Klik langsung pada teks untuk mengubah isi (seperti kelas atau catatan), atau tambahkan baris capaian &amp; karya baru. Data tersimpan otomatis di browser.
+      <button onclick="resetDefaultData()" class="underline ml-3 hover:text-indigo-200 cursor-pointer">Reset ke Contoh Awal</button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+
+    <!-- 1. HERO & IDENTITAS MAHASISWA -->
+    <section id="profil" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-72 h-72 bg-indigo-50 rounded-full -mr-24 -mt-24 opacity-70 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl space-y-4">
+        <div class="inline-flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            ● Siap Konfirmasi Wawancara Lisan
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200 editable" data-key="semester">
+            Semester Ganjil 2026/2027
+          </span>
+        </div>
+
+        <div>
+          <p class="text-sm font-semibold text-indigo-600 uppercase tracking-wider editable" data-key="mataKuliah">
+            Mata Kuliah: Bahasa Pemrograman
+          </p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-1 editable" data-key="namaMahasiswa">
+            Joshua Yong Teck Shing
+          </h1>
+          <p class="text-slate-500 font-mono text-sm mt-1 editable" data-key="nimProdi">
+            NIM: 261313009 • Program Studi Teknik Elektromedis • Kelas A
+          </p>
+        </div>
+
+        <p class="text-slate-600 leading-relaxed text-sm sm:text-base editable" data-key="ringkasan">
+          Portofolio ini disusun sebagai bukti konkret capaian belajar selama mengikuti perkuliahan Bahasa Pemrograman hingga Ujian Akhir Semester (UAS). Berbeda dari sekadar daftar nilai atau IPK, halaman ini mendokumentasikan hasil kerja nyata, kode program, catatan perkuliahan, serta rujukan materi dari RPS dan web PakBhe.
+        </p>
+
+        <!-- Sumber Referensi Perkuliahan -->
+        <div class="pt-2 flex flex-wrap gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
+            
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
+        
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
+            
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MATRIKS UTAMA: BISA APA & BUKTINYA APA -->
+    <section id="capaian" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Fokus Utama Penilaian</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-0.5">Matriks Capaian: Bisa Apa &amp; Buktinya Apa</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Pemetaan lengkap kompetensi Bahasa Pemrograman berdasarkan topik RPS, catatan kuliah, dan web PakBhe beserta bukti konkret yang dapat diuji saat wawancara.
+          </p>
+        </div>
+        <button onclick="openModalCapaian()" class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm cursor-pointer self-start">
+          + Tambah Capaian
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-semibold w-12">No</th>
+                <th class="py-3.5 px-4 font-semibold w-44">Topik RPS / Minggu</th>
+                <th class="py-3.5 px-4 font-semibold">Kemampuan Nyata ("Bisa Apa")</th>
+                <th class="py-3.5 px-4 font-semibold">Bukti Konkret ("Buktinya Apa")</th>
+                <th class="py-3.5 px-4 font-semibold w-32">Format Bukti</th>
+                <th class="py-3.5 px-4 font-semibold w-24 no-print edit-col hidden">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelCapaianBody" class="divide-y divide-slate-200 text-sm">
+              <!-- Diisi otomatis via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GALERI BUKTI KARYA MULTI-FORMAT -->
+    <section id="karya" class="space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Dokumentasi Konkret</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-0.5">Galeri Bukti Karya, Program, Foto &amp; Video</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Gabungan bukti fisik maupun digital (source code, tangkapan layar program, demo video, dan catatan lengkap).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <div class="inline-flex rounded-xl bg-slate-200/70 p-1 text-xs font-semibold">
+            <button onclick="filterKarya('semua')" class="filter-btn active px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm cursor-pointer" data-filter="semua">Semua</button>
+            <button onclick="filterKarya('Program')" class="filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer" data-filter="Program">Program</button>
+            <button onclick="filterKarya('Foto')" class="filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer" data-filter="Foto">Foto</button>
+            <button onclick="filterKarya('Video')" class="filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer" data-filter="Video">Video</button>
+            <button onclick="filterKarya('Catatan')" class="filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer" data-filter="Catatan">Catatan</button>
+          </div>
+          <button onclick="openModalKarya()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm cursor-pointer">
+            + Tambah Karya
+          </button>
+        </div>
+      </div>
+
+      <div id="gridKarya" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Diisi otomatis via JavaScript -->
+      </div>
+    </section>
+
+    <!-- 4. PREDIKSI NILAI YANG DIHARAPKAN & JUSTIFIKASI -->
+    <section id="prediksi" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 bg-gradient-to-br from-indigo-600 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+          <span class="text-xs font-semibold uppercase tracking-widest text-indigo-200">Self-Assessment Mahasiswa</span>
+          <h2 class="text-xl font-bold mt-1">Prediksi Nilai yang Diharapkan</h2>
+          
+          <div class="my-6 flex items-baseline gap-4">
+            <div class="text-6xl font-black tracking-tight editable" data-key="nilaiHuruf">A+</div>
+            <div>
+              <div class="text-lg font-bold text-indigo-200 editable" data-key="nilaiAngka">Nilai Diharapkan: A+</div>
+              <div class="text-xs text-slate-300">Target Evaluasi UAS</div>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs text-indigo-100 border-t border-white/15 pt-4">
+            <div class="flex justify-between">
+              <span>Kehadiran &amp; Partisipasi</span>
+              <span class="font-mono font-semibold editable" data-key="skorHadir">100% (14/14 Pertemuan)</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Kelengkapan Capaian RPS</span>
+              <span class="font-mono font-semibold editable" data-key="skorRps">100% Terpenuhi</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Kesiapan Demo &amp; Wawancara</span>
+              <span class="font-mono font-semibold editable" data-key="skorDemo">Siap Diuji Langsung</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <h3 class="text-xl font-bold text-slate-900">Alasan &amp; Pertimbangan Penetapan Prediksi Nilai</h3>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed editable" data-key="alasanNilai">
+            Saya mengajukan prediksi nilai yang diharapkan A+ karena seluruh indikator capaian pembelajaran pada RPS mata kuliah Bahasa Pemrograman hingga akhir perkuliahan (UAS) telah saya kerjakan secara mandiri dan terdokumentasi dengan lengkap. Setiap konsep dari catatan kuliah dan web PakBhe tidak hanya saya rangkum secara teoretis, tetapi langsung saya implementasikan ke dalam program berjalan yang siap didemonstrasikan serta dijelaskan baris demi baris kodenya pada sesi wawancara lisan.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-slate-900">✅ Anti Penulisan Minim</div>
+              <p class="text-xs text-slate-600 mt-1">Setiap bukti dilengkapi deskripsi fungsi, cara kerja, tautan repositori/demo, dan tangkapan layar.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-xs font-bold text-slate-900">✅ Pengumpulan Lebih Awal</div>
+              <p class="text-xs text-slate-600 mt-1">Portofolio disusun lebih dini agar dosen memiliki waktu cukup untuk membaca sebelum jadwal konfirmasi lisan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PERSIAPAN WAWANCARA LISAN & PERNYATAAN INTEGRITAS AKADEMIK -->
+    <section id="wawancara" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Kesiapan Wawancara Lisan -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg">
+            🎙️
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Kesiapan Konfirmasi Wawancara Lisan</h3>
+            <p class="text-xs text-slate-500">Utama: Luring (Tatap Muka) • Cadangan: Daring jika mendesak</p>
+          </div>
+        </div>
+
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Saya memahami bahwa dokumen portofolio ini merupakan tahap awal yang akan diverifikasi melalui <strong>wawancara lisan</strong> bersama dosen pengampu. Saya siap untuk:
+        </p>
+
+        <ul class="space-y-2.5 text-sm text-slate-700">
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>Menjalankan dan mendemonstrasikan langsung seluruh program/karya yang tercantum di hadapan dosen.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>Menjelaskan alur logika, struktur kode, maupun proses pembuatan setiap artefak tanpa bergantung pada hafalan teks.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>Melakukan modifikasi langsung (<em>live coding / live revision</em>) apabila diminta sebagai bentuk klarifikasi pemahaman.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Pakta Integritas / Jangan Menipu -->
+      <div class="bg-rose-50/70 rounded-2xl border border-rose-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-5">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold uppercase tracking-wider">
+            ⚠️ Pernyataan Kejujuran Akademik
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Komitmen Orisinalitas Karya ("Jangan Menipu")</h3>
+          <p class="text-sm text-slate-700 leading-relaxed editable" data-key="paktaIntegritas">
+            Dengan penuh kesadaran dan tanggung jawab akademik, saya menyatakan bahwa seluruh karya, program, catatan, foto, dan bukti capaian yang ditampilkan dalam portofolio ini adalah benar hasil kerja saya sendiri selama perkuliahan—bukan hasil plagiasi, menyalin karya rekan tanpa pemahaman, ataupun manipulasi bukti. Saya bersedia menerima sanksi pembatalan nilai apabila terbukti melakukan kecurangan saat sesi klarifikasi wawancara.
+          </p>
+        </div>
+
+        <div class="pt-4 border-t border-rose-200/80 flex items-center justify-between text-xs text-slate-600">
+          <div>
+            <span class="block text-slate-400">Tanggal Pengumpulan:</span>
+            <span class="font-semibold text-slate-800 editable" data-key="tanggalKumpul">12 Desember 2026</span>
+          </div>
+          <div class="text-right">
+            <span class="block text-slate-400">Mahasiswa Penyusun:</span>
+            <span class="font-bold text-slate-900 editable" data-key="ttdMahasiswa">Joshua Yong Teck Shing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>Portofolio Perkuliahan Bahasa Pemrograman • Joshua Yong Teck Shing (NIM: 261313009)</p>
+      <div class="flex items-center gap-4 no-print">
+        <label class="cursor-pointer hover:text-indigo-600 font-medium">
+          Impor Data JSON
+          <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
+        </label>
+        <span>•</span>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-indigo-600 font-medium cursor-pointer">Kembali ke Atas ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL TAMBAH CAPAIAN -->
+  <div id="modalCapaian" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900">Tambah Capaian ("Bisa Apa &amp; Buktinya")</h3>
+        <button onclick="closeModalCapaian()" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <form id="formCapaian" onsubmit="simpanCapaianBaru(event)" class="space-y-3.5 text-sm">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Topik RPS / Pertemuan</label>
+          <input type="text" id="inputTopik" required placeholder="Contoh: Pertemuan 3 - Struktur Kontrol & Perulangan" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Kemampuan Nyata ("Bisa Apa")</label>
+          <textarea id="inputBisaApa" required rows="2" placeholder="Jelaskan secara spesifik keterampilan pemrograman yang sudah dikuasai..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Bukti Konkret ("Buktinya Apa")</label>
+          <textarea id="inputBuktiApa" required rows="2" placeholder="Sebutkan nama program, file kode, tangkapan layar, atau catatan..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Format Bukti</label>
+          <select id="inputFormatBukti" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="Program + Demo">Program + Demo</option>
+            <option value="Foto / Screenshot">Foto / Screenshot</option>
+            <option value="Video Demo">Video Demo</option>
+            <option value="Catatan + Kode">Catatan + Kode</option>
+            <option value="Gabungan Lengkap">Gabungan Lengkap</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModalCapaian()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 cursor-pointer">Simpan Capaian</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH KARYA -->
+  <div id="modalKarya" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-bold text-slate-900">Tambah Bukti Karya / Proyek</h3>
+        <button onclick="closeModalKarya()" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <form id="formKarya" onsubmit="simpanKaryaBaru(event)" class="space-y-3.5 text-sm">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Judul Karya / Artefak</label>
+          <input type="text" id="karyaJudul" required placeholder="Contoh: Program Pembacaan Sensor & Kalibrasi Sederhana" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Kategori Format</label>
+            <select id="karyaKategori" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Program">Program</option>
+              <option value="Foto">Foto</option>
+              <option value="Video">Video</option>
+              <option value="Catatan">Catatan</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Rujukan Materi</label>
+            <input type="text" id="karyaRujukan" required placeholder="Contoh: RPS Minggu 5 & PakBhe" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Deskripsi Lengkap &amp; Fitur Utama</label>
+          <textarea id="karyaDeskripsi" required rows="3" placeholder="Tuliskan penjelasan selengkap-lengkapnya agar mudah dipahami dosen saat membaca portofolio..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">URL Gambar / Tangkapan Layar (Opsional)</label>
+          <input type="url" id="karyaGambar" placeholder="https://... atau path lokal seperti assets/demo1.png" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Tautan Bukti (Localhost / GitHub / YouTube / Drive)</label>
+          <input type="text" id="karyaLink" placeholder="Contoh: http://localhost/tugas-pemrograman atau https://github.com/..." class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModalKarya()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-medium hover:bg-slate-50 cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 cursor-pointer">Simpan Karya</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'portofolio_uas_joshua_261313009_v1';
+    let isEditMode = false;
+    let currentFilter = 'semua';
+
+    const defaultData = {
+      texts: {
+        semester: "Semester Ganjil 2026",
+        mataKuliah: "Mata Kuliah: Bahasa Pemrograman",
+        namaMahasiswa: "Joshua Yong Teck Shing",
+        nimProdi: "NIM: 261313009 • Program Studi Teknik Elektromedis • Kelas A",
+        ringkasan: "Portofolio ini disusun sebagai bukti konkret capaian belajar selama mengikuti perkuliahan Bahasa Pemrograman hingga Ujian Akhir Semester (UAS).",
+        nilaiHuruf: "A+",
+        nilaiAngka: "Nilai Diharapkan: A+",
+        skorHadir: "86.67% (13/15 Pertemuan)",
+        skorRps: "100% Terpenuhi",
+        skorDemo: "Siap Diuji Langsung",
+        alasanNilai: "Saya mengajukan prediksi nilai yang diharapkan A+ karena seluruh indikator capaian pembelajaran pada RPS mata kuliah Bahasa Pemrograman hingga akhir perkuliahan (UAS) telah saya kerjakan secara mandiri dan terdokumentasi dengan lengkap. Setiap konsep dari catatan kuliah dan web PakBhe tidak hanya saya rangkum secara teoretis, tetapi langsung saya implementasikan ke dalam program berjalan yang siap didemonstrasikan serta dijelaskan baris demi baris kodenya pada sesi wawancara lisan.",
+        paktaIntegritas: "Dengan penuh kesadaran dan tanggung jawab akademik, saya menyatakan bahwa seluruh karya, program, catatan, foto, dan bukti capaian yang ditampilkan dalam portofolio ini adalah benar hasil kerja saya sendiri selama perkuliahan—bukan hasil plagiasi, menyalin karya rekan tanpa pemahaman, ataupun manipulasi bukti.",
+        tanggalKumpul: "17 Desember 2026",
+        ttdMahasiswa: "Joshua Yong Teck Shing"
+      },
+      capaian: [
+        {
+          topik: "Pertemuan 1–2: Dasar Sintaks, Tipe Data & Variabel",
+          bisaApa: "Mampu memahami struktur dasar program, deklarasi variabel, konstanta, operator aritmatika/logika, serta input-output standar sesuai materi RPS dan web PakBhe.",
+          buktiApa: "Program kalkulator konversi satuan dan perhitungan nilai akhir berbasis CLI/Web dengan validasi tipe data.",
+          format: "Program "
+        },
+        {
+          topik: "Pertemuan 3–4: Percabangan & Perulangan (Control Flow)",
+          bisaApa: "Mampu mengimplementasikan logika pengambilan keputusan bertingkat (if-else, switch-case) dan iterasi (for, while, do-while) untuk menyelesaikan studi kasus algoritmik.",
+          buktiApa: "Tangkapan layar output program simulasi antrean dan pola matriks beserta flowchart alur logikanya.",
+          format: "Foto / Screenshot"
+        },
+        {
+          topik: "Pertemuan 5–6: Fungsi, Prosedur & Modularisasi Kode",
+          bisaApa: "Mampu memecah program kompleks menjadi fungsi-fungsi terstruktur (parameter, return value, rekursi) agar kode mudah dibaca dan dipelihara.",
+          buktiApa: "Source code aplikasi kasir & manajemen inventaris sederhana dengan pemisahan modul fungsi dan penyimpanan lokal.",
+          format: "Gabungan Lengkap"
+        },
+        {
+          topik: "Pertemuan 7: Struktur Data Dasar (Array & Pengolahan File)",
+          bisaApa: "Mampu mengolah kumpulan data menggunakan array/list, melakukan pencarian (searching), pengurutan (sorting), serta menyimpan hasil eksekusi program.",
+          buktiApa: "Video demo berdurasi 4 menit yang menampilkan jalannya program pengolah data dan penjelasan alur kode.",
+          format: "Video "
+        }
+      ],
+      karya: [
+        {
+          judul: "Program Pengolahan Data & Sistem Kasir Modular",
+          kategori: "Program",
+          rujukan: "RPS Pertemuan 1–6 & Web PakBhe",
+          deskripsi: "Program yang menerapkan percabangan, perulangan, fungsi modular, dan validasi input untuk menghitung transaksi, diskon otomatis, serta rekap laporan.",
+          gambar: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80",
+          link: "http://localhost/program-kasir"
+        },
+        {
+          judul: "Dokumentasi Output Eksekusi Program & Debugging",
+          kategori: "Foto",
+          rujukan: "Catatan Kuliah Pertemuan 4",
+          deskripsi: "Kumpulan tangkapan layar hasil kompilasi, pengujian kasus uji (test cases), serta perbaikan bug sintaks maupun logika selama praktikum.",
+          gambar: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+          link: "#capaian"
+        },
+        {
+          judul: "Video Demo & Bedah Kode Algoritma Array",
+          kategori: "Video",
+          rujukan: "RPS Pertemuan 7",
+          deskripsi: "Rekaman layar demonstrasi program pengurutan dan pencarian data beserta penjelasan langsung alur kerja setiap fungsi yang dibuat.",
+          gambar: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80",
+          link: "https://youtube.com"
+        },
+        {
+          judul: "Catatan Lengkap RPS, Kuliah & Materi Web PakBhe",
+          kategori: "Catatan",
+          rujukan: "Seluruh Materi Pertemuan 1–7",
+          deskripsi: "Rangkuman terstruktur berisi konsep inti Bahasa Pemrograman, contoh potongan kode, dan catatan analisis error beserta solusinya.",
+          gambar: "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=800&q=80",
+          link: "#capaian"
+        }
+      ]
+    };
+
+    let appData = loadData();
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : structuredClone(defaultData);
+      } catch (e) {
+        return structuredClone(defaultData);
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    function renderAll() {
+      document.querySelectorAll('.editable').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (key && appData.texts[key] !== undefined) {
+          el.textContent = appData.texts[key];
+        }
+      });
+
+      renderTabelCapaian();
+      renderGridKarya();
+    }
+
+    function renderTabelCapaian() {
+      const tbody = document.getElementById('tabelCapaianBody');
+      tbody.innerHTML = '';
+
+      appData.capaian.forEach((item, index) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/80 transition align-top';
+        tr.innerHTML = `
+          <td class="py-4 px-4 font-mono text-xs text-slate-500 font-semibold">${index + 1}</td>
+          <td class="py-4 px-4 font-semibold text-slate-900">${escapeHtml(item.topik)}</td>
+          <td class="py-4 px-4 text-slate-700 leading-relaxed">${escapeHtml(item.bisaApa)}</td>
+          <td class="py-4 px-4 text-slate-700 leading-relaxed">${escapeHtml(item.buktiApa)}</td>
+          <td class="py-4 px-4">
+            <span class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
+              ${escapeHtml(item.format)}
+            </span>
+          </td>
+          <td class="py-4 px-4 no-print edit-col ${isEditMode ? '' : 'hidden'}">
+            <button onclick="hapusCapaian(${index})" class="text-xs font-semibold text-rose-600 hover:text-rose-800 cursor-pointer">Hapus</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderGridKarya() {
+      const grid = document.getElementById('gridKarya');
+      grid.innerHTML = '';
+
+      const filtered = currentFilter === 'semua'
+        ? appData.karya
+        : appData.karya.filter(k => k.kategori === currentFilter);
+
+      filtered.forEach((item) => {
+        const realIndex = appData.karya.indexOf(item);
+        const badgeColors = {
+          'Program': 'bg-indigo-100 text-indigo-800',
+          'Foto': 'bg-emerald-100 text-emerald-800',
+          'Video': 'bg-amber-100 text-amber-800',
+          'Catatan': 'bg-purple-100 text-purple-800'
+        };
+        const badgeClass = badgeColors[item.kategori] || 'bg-slate-100 text-slate-800';
+        const imgUrl = item.gambar || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80';
+
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="relative h-44 bg-slate-100 overflow-hidden">
+              <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.judul)}" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80'" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold ${badgeClass} shadow-xs">
+                ${escapeHtml(item.kategori)}
+              </span>
+            </div>
+            <div class="p-5 space-y-2.5">
+              <div class="text-[11px] font-mono font-medium text-indigo-600">
+                Rujukan: ${escapeHtml(item.rujukan)}
+              </div>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">
+                ${escapeHtml(item.judul)}
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                ${escapeHtml(item.deskripsi)}
+              </p>
+            </div>
+          </div>
+          <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            ${item.link ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1">Buka Bukti Karya ↗</a>` : `<span class="text-xs text-slate-400">Bukti Terlampir</span>`}
+            <button onclick="hapusKarya(${realIndex})" class="no-print edit-col ${isEditMode ? '' : 'hidden'} text-xs font-semibold text-rose-600 hover:text-rose-800 cursor-pointer">Hapus</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const banner = document.getElementById('editBanner');
+      const btnText = document.getElementById('textEditBtn');
+      const btn = document.getElementById('btnToggleEdit');
+
+      if (isEditMode) {
+        banner.classList.remove('hidden');
+        btnText.textContent = 'Selesai Edit';
+        btn.classList.replace('bg-indigo-50', 'bg-emerald-600');
+        btn.classList.replace('text-indigo-700', 'text-white');
+      } else {
+        banner.classList.add('hidden');
+        btnText.textContent = 'Mode Edit';
+        btn.classList.replace('bg-emerald-600', 'bg-indigo-50');
+        btn.classList.replace('text-white', 'text-indigo-700');
+      }
+
+      document.querySelectorAll('.editable').forEach(el => {
+        el.contentEditable = isEditMode;
+        if (isEditMode) {
+          el.classList.add('editable-highlight');
+        } else {
+          el.classList.remove('editable-highlight');
+          const key = el.getAttribute('data-key');
+          if (key) appData.texts[key] = el.textContent.trim();
+        }
+      });
+
+      document.querySelectorAll('.edit-col').forEach(el => {
+        el.classList.toggle('hidden', !isEditMode);
+      });
+
+      if (!isEditMode) saveData();
+    }
+
+    document.addEventListener('input', (e) => {
+      if (isEditMode && e.target.classList.contains('editable')) {
+        const key = e.target.getAttribute('data-key');
+        if (key) {
+          appData.texts[key] = e.target.textContent.trim();
+          saveData();
+        }
+      }
+    });
+
+    function filterKarya(kategori) {
+      currentFilter = kategori;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-filter') === kategori) {
+          btn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+          btn.classList.add('text-slate-600');
+        }
+      });
+      renderGridKarya();
+    }
+
+    function openModalCapaian() { document.getElementById('modalCapaian').classList.remove('hidden'); }
+    function closeModalCapaian() { document.getElementById('modalCapaian').classList.add('hidden'); }
+    function simpanCapaianBaru(e) {
+      e.preventDefault();
+      appData.capaian.push({
+        topik: document.getElementById('inputTopik').value.trim(),
+        bisaApa: document.getElementById('inputBisaApa').value.trim(),
+        buktiApa: document.getElementById('inputBuktiApa').value.trim(),
+        format: document.getElementById('inputFormatBukti').value
+      });
+      saveData();
+      renderTabelCapaian();
+      e.target.reset();
+      closeModalCapaian();
+    }
+    function hapusCapaian(index) {
+      if (confirm('Hapus baris capaian ini?')) {
+        appData.capaian.splice(index, 1);
+        saveData();
+        renderTabelCapaian();
+      }
+    }
+
+    function openModalKarya() { document.getElementById('modalKarya').classList.remove('hidden'); }
+    function closeModalKarya() { document.getElementById('modalKarya').classList.add('hidden'); }
+    function simpanKaryaBaru(e) {
+      e.preventDefault();
+      appData.karya.push({
+        judul: document.getElementById('karyaJudul').value.trim(),
+        kategori: document.getElementById('karyaKategori').value,
+        rujukan: document.getElementById('karyaRujukan').value.trim(),
+        deskripsi: document.getElementById('karyaDeskripsi').value.trim(),
+        gambar: document.getElementById('karyaGambar').value.trim(),
+        link: document.getElementById('karyaLink').value.trim()
+      });
+      saveData();
+      renderGridKarya();
+      e.target.reset();
+      closeModalKarya();
+    }
+    function hapusKarya(index) {
+      if (confirm('Hapus bukti karya ini?')) {
+        appData.karya.splice(index, 1);
+        saveData();
+        renderGridKarya();
+      }
+    }
+
+    function exportDataJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "portofolio-uas-joshua-261313009.json");
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported.texts && imported.capaian && imported.karya) {
+            appData = imported;
+            saveData();
+            renderAll();
+            alert('Data portofolio berhasil dimuat!');
+          } else {
+            alert('Format file JSON tidak sesuai.');
+          }
+        } catch (err) {
+          alert('Gagal membaca file JSON.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDefaultData() {
+      if (confirm('Kembalikan seluruh isi portofolio ke contoh bawaan?')) {
+        appData = structuredClone(defaultData);
+        saveData();
+        renderAll();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
